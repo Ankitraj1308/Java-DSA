@@ -1,4 +1,4 @@
-public class misc {
+public class LLMiscellaneous {
     public static class node{
         int data;
         node next;
