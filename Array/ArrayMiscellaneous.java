@@ -1,29 +1,39 @@
 public class ArrayMiscellaneous {
-    static int[] revArray(int[] a){
-        int n = a.length;
+    static void reverse(int[] arr){
+        int n = arr.length;
+        int left = 0,right = n-1;
         for (int i = 0; i < n/2; i++) {
-            int temp = a[i];
-            a[i] = a[n-i-1];
-            a[n-i-1] = temp;
+            int temp= arr[right];
+            arr[right] = arr[left];
+            arr[left] = temp;
+            right--;
+            left++;
+        } 
+
+    }
+    static int[] sortSquared(int[] arr){
+        int n=arr.length;
+        int left=0;
+        int right=n-1;
+        int[] ans = new int[n];
+        int k=0;
+        while(left<=right){
+            if(Math.abs(arr[left]) > Math.abs(arr[right])){
+                ans[k++] = arr[left] * arr[left];
+                left++;
+            }else{
+                ans[k++] = arr[right] * arr[right];
+                right--;
+            }
         }
-        return a;
+        return ans;
     }
     public static void main(String[] args) {
-        int[][] arr ={
-                    {1, 2, 3, 4},
-                    {5, 6, 7, 8},
-                    {9, 10, 11, 12}
-                    };
-        for (int i = 0; i < arr.length; i++) {
-            arr[i] = revArray(arr[i]);
+        int[] arr = {-5,-3,-2,2,5,6};
+        int[] ans = sortSquared(arr);
+        reverse(ans);
+        for (int i = 0; i < ans.length; i++) {
+            System.out.print(ans[i]+" ");
         }
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 4; j++) {
-                System.out.print(arr[i][j]+" ");
-            
-            }
-            System.out.println();
-        }
-        
     }
 }
